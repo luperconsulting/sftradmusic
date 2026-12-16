@@ -1,5 +1,33 @@
+import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import BookingWidget from "./booking/BookingWidget";
+
+const WIDGET_ORIGIN = "https://book.sftradmusic.com";
+
+function BookingFrame() {
+  const [height, setHeight] = useState(1100);
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== WIDGET_ORIGIN) return;
+      const data = event.data as { source?: string; type?: string; height?: number };
+      if (data?.source === "sftradmusic-booking-widget" && data.type === "resize" && typeof data.height === "number") {
+        setHeight(Math.max(800, Math.ceil(data.height)));
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
+  return (
+    <iframe
+      title="Book a free 15-minute intro call"
+      src={`${WIDGET_ORIGIN}/`}
+      id="sftradmusic-intro-call"
+      className="w-full max-w-[820px] mx-auto block bg-transparent"
+      style={{ height, border: 0 }}
+    />
+  );
+}
 
 export default function BookPage() {
   return (
@@ -36,7 +64,7 @@ export default function BookPage() {
         <h1 className="font-serif text-xl md:text-2xl tracking-wide text-white uppercase font-normal text-center mb-4 md:mb-6">
           Book a Free Intro Call
         </h1>
-        <BookingWidget />
+        <BookingFrame />
       </main>
     </div>
   );
