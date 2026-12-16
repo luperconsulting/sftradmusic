@@ -1,15 +1,10 @@
 import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
-import { createApp, defaultDeps } from "./server/app.js";
 
 async function startServer() {
   const app = express();
   const PORT = 3000;
-
-  // The booking API has its own error handling
-  const api = createApp(defaultDeps());
-  app.use((req, res, next) => (req.path.startsWith("/api/") && req.path !== "/api/book-lesson" ? api(req, res, next) : next()));
 
   // Crucial middleware to handle JSON request bodies
   app.use(express.json());
@@ -32,7 +27,7 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
+    app.use(express.static(distPath, { extensions: ["html"] }));
     app.get("*", (req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
     });
