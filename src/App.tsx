@@ -226,7 +226,7 @@ export default function App() {
               <h2 className="font-serif text-3xl md:text-5xl tracking-wide text-[#1D2A44] uppercase font-medium mb-8">LINEAGE & ARTISTRY</h2>
               <div className="space-y-6 font-normal leading-relaxed max-w-2xl text-sm md:text-base text-[#11161B]/75">
                 <p>
-                  I am a classically trained violinist who found my home in traditional music. I perform as one half of Brothers Luper, a San Francisco Baroq-Celtic duo, with my brother Cullen Luper.
+                  I am a classically trained violinist who found my home in traditional music. I performed as one half of Brothers Luper, a San Francisco Baroque-Celtic duo, with my brother Cullen Luper.
                 </p>
                 <p>
                   I grew up in the Bay Area Scottish fiddle scene, including the San Francisco Scottish Fiddlers and Alasdair Fraser's fiddle camps. I compose original tunes in the tradition; I co-wrote "Six Point Buck," performed by Cullen Luper and Neil Pearlman at the 2024 Valley of the Moon Scottish Fiddling School.

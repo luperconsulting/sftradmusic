@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/tradfest", "destination": "/", "permanent": true },
+    { "source": "/tradfest/", "destination": "/", "permanent": true },
+    { "source": "/music-festival-1", "destination": "/", "permanent": true },
+    { "source": "/music-festival-1/", "destination": "/", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home/", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
